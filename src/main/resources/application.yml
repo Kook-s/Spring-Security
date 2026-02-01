@@ -1,0 +1,40 @@
+spring:
+  profiles:
+    active: local
+  datasource:
+    url: jdbc:mysql://localhost:3306/${MYSQL_DATABASE}
+    username: ${MYSQL_USER}
+    password: ${MYSQL_ROOT_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+#       show_sql: true
+        format_sql: true
+        use_sql_comments: true
+    defer-datasource-initialization: true
+
+  # schema.sql / data.sql
+  sql:
+    init:
+      mode: always
+
+  config:
+    import: optional:file:.env[.properties]
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+logging.level:
+  org.hibernate.SQL: debug
+
+#JWT TOKEN
+jwt:
+  secret: ${SECRET_KEY}
+  access-token-validity-in-seconds: 900000  # 15분
+  refresh-token-validity-in-seconds: 1209600

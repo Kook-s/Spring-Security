@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: jwt-mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: security
+
+  redis:
+    image: redis:latest
+    container_name: jwt-redis
+    ports:
+      - "6379:6379"
+
+
